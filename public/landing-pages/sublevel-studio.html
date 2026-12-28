@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>sublevel.studio | We build the stuff people remember.</title>
+  <link rel="icon" href="data:,">
+  <meta name="description" content="sublevel. is a digital studio & brand workshop building the stuff people remember. A single-file Three.js experience.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./sublevel-studio/styles.css">
+</head>
+<body>
+
+<!-- 3D Lobby Canvas & HUD -->
+<div id="canvas-container">
+  <canvas id="gl"></canvas>
+  <div id="loader"><span>loading sublevel</span></div>
+  <div id="hud" hidden><span class="score">SCORE 0 &nbsp;·&nbsp; SHOTS 0</span><span class="msg"></span></div>
+  <div id="hint"></div>
+  <div id="tvcap" hidden><span class="idx"></span><span class="ttl"></span><span class="desc"></span></div>
+</div>
+
+<!-- Floating Top Navigation Bar -->
+<nav id="topnav" class="f-nav" aria-label="Main">
+  <div class="pillbar">
+    <i class="ex ex-b" aria-hidden="true"></i>
+    <i class="frame" aria-hidden="true"></i>
+    <i class="glint" aria-hidden="true"></i>
+    <i class="cnr tl" aria-hidden="true"></i><i class="cnr tr" aria-hidden="true"></i><i class="cnr bl" aria-hidden="true"></i><i class="cnr br" aria-hidden="true"></i>
+    <a class="logo" href="#top" aria-label="sublevel.studio"><span class="wordmark">sublevel<i>.</i></span></a>
+    <div class="center">
+      <a class="active blink" href="#top">Home</a>
+      <a class="blink" href="#showcase">Work</a>
+      <a class="blink" href="#services">Services</a>
+      <a class="blink" href="#lab">Lab</a>
+    </div>
+    <div class="right">
+      <button class="term arcade metal" id="termstatus" aria-pressed="false" title="Open the machine-readable view"><span class="led"></span><span class="prompt">agent@sublevel</span><span class="txt">online</span><span class="cur"></span></button>
+      <a class="icon mail blink arcade metal" href="mailto:hello@sublevel.studio" aria-label="Contact us" title="Contact us"><svg viewBox="0 0 20 20"><path d="M3 4.5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Zm.6 1.5 6.4 4.9L16.4 6H3.6ZM3.5 7.6v7.3h13V7.6L10 12.5 3.5 7.6Z"/></svg></a>
+      <button class="icon burger arcade metal" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 20 20"><rect x="3" y="5" width="14" height="1.6" rx=".8"/><rect x="3" y="9.2" width="14" height="1.6" rx=".8"/><rect x="3" y="13.4" width="14" height="1.6" rx=".8"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+  <!-- Fullscreen 3D Menu Overlay -->
+  <div class="menu" hidden>
+    <div id="paper-stage">
+      <div id="pp-dof"></div>
+      <canvas id="pp-gl"></canvas>
+      <div id="pp-grain"></div>
+      <div id="pp-grain2"></div>
+      <div id="pp-vig"></div>
+      <div id="pp-hint"><b>Drag</b> to turn it<span class="ptr"> &nbsp;·&nbsp; <b>Hover</b> to light it</span></div>
+    </div>
+    <button class="menu-close" type="button" aria-label="Close menu"><span class="wordmark">sublevel<i>.</i></span></button>
+    <nav class="menu-links" aria-label="Full menu">
+      <img crossorigin="anonymous" class="menu-ill" src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/faffa858930f6901e16271424a7b32687d9d86dde0e5dbd7c305959f25eac76c.webp" alt="" aria-hidden="true">
+      <div class="menu-nav">
+        <a href="#top">Home</a><a href="#showcase">Work</a><a href="#services">Services</a><a href="#people">People</a><a href="#blog">Blog</a><a href="#lab">Lab</a><a href="mailto:hello@sublevel.studio">Contact</a>
+      </div>
+      <div class="menu-foot">
+        <p><b>hello@sublevel.studio</b></p>
+        <p>Kyoto &amp; remote · open late</p>
+        <p>Est. 2019 · dispatch 026</p>
+      </div>
+    </nav>
+  </div>
+
+<div id="layout">
+<div class="vrules" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<main>
+  <!-- Hero Section -->
+  <section class="grid-layout hero" id="top">
+    <img crossorigin="anonymous" class="ill ill-joystick" src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/412e722ae63959b6c36871397c19599422ce4a51732d4e0fa0ded90e25cd3e6b.webp" alt="" aria-hidden="true">
+    <img crossorigin="anonymous" class="ill ill-lantern" src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/faffa858930f6901e16271424a7b32687d9d86dde0e5dbd7c305959f25eac76c.webp" alt="" aria-hidden="true">
+    <img crossorigin="anonymous" class="ill ill-cat" src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/985d9a577c6d076ab3833fbec7fc7b49b53957990ff81b2df65b642fa4f4c1e8.webp" alt="" aria-hidden="true">
+    <div class="eyebrow"><span>Sublevel — studio index</span><hr class="rule" data-line><span>Est. 2019</span></div>
+    <article>
+      <div class="framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><h1 class="f-h0" data-ps>A digital studio &amp; brand workshop building the stuff people remember</h1></div>
+      <div class="framed lede"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><p class="f-h4" data-ps>We team up with ambitious founders, scale-ups and brands to turn strategy into products, identities and experiences that actually ship.</p></div>
+    </article>
+  </section>
+
+  <!-- Client / Partner Logos -->
+  <section class="grid-layout logos" id="showcase">
+    <div class="framed label"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><h2 class="f-h3" data-ps>Trusted by the builders</h2></div>
+    <hr class="rule" data-line>
+    <div class="grid">
+      <a href="#showcase" aria-label="Northwind Labs"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><img crossorigin="anonymous" alt="Northwind Labs" data-ps src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/6d03954bbed40b6b83f0681b722b1871a8d28866f62a63b11c312f1ef06a0f94.webp"></div></a>
+      <a href="#showcase" aria-label="Halide"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><img crossorigin="anonymous" alt="Halide" data-ps src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/41db3f4265a4f4b802a48b827b0a69448a068367b72553908c97e076e15f2202.webp"></div></a>
+      <a href="#showcase" aria-label="Quillworks"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><img crossorigin="anonymous" alt="Quillworks" data-ps src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/afbed739cb0a3b0f7e1598fa0bb17fbec64f7d7a90fbce6aa4d1be9e89882683.webp"></div></a>
+      <a href="#showcase" aria-label="Lumenary"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><img crossorigin="anonymous" alt="Lumenary" data-ps src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/e2cb8fbc78ab70038371faf2d8fb5f93cdcfcb3c807731b6837eba8171a306fa.webp"></div></a>
+      <a href="#showcase" aria-label="Kestrel"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><img crossorigin="anonymous" alt="Kestrel" data-ps src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/b1ff4ef1b317a798dd6686960c0dfebfa937abbbb80af7216b2546493e0d15db.webp"></div></a>
+      <a href="#showcase" aria-label="Vantagefield"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><img crossorigin="anonymous" alt="Vantagefield" data-ps src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/09a3054a929d83d94edfd1e99d2ecd82a24c1335881d59a3e8ebe1688176e576.webp"></div></a>
+      <a href="#showcase" aria-label="Cobaltine"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><img crossorigin="anonymous" alt="Cobaltine" data-ps src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/b69ecaa1cc0dfd9c501b171ea8a714783761693a0b0273f46bbc6c8dd45db5a2.webp"></div></a>
+      <a href="#showcase" aria-label="Moonrake"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><img crossorigin="anonymous" alt="Moonrake" data-ps src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/7d539a9ccfeb48a0695dd2dff8b02b02583bb46f085e803d2fa6e63270ca8242.webp"></div></a>
+      <a href="#showcase" aria-label="Harborlight"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><img crossorigin="anonymous" alt="Harborlight" data-ps src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/b04bfcfb4c13e030aaba5a7a95cd0f1bf442484c6f9ce6eb95f442539b666fe2.webp"></div></a>
+      <a href="#showcase" aria-label="Meridiana"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><img crossorigin="anonymous" alt="Meridiana" data-ps src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/a32514841941f388814d7ed6248333ba0b42d1938c5529906708e568b6b3260e.webp"></div></a>
+      <a href="#showcase" aria-label="Foundryhouse"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><img crossorigin="anonymous" alt="Foundryhouse" data-ps src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/c26715153feb82f88301231568882a1d0c5800cb1ff7a6c9bacf70e042f143fe.webp"></div></a>
+      <a href="#showcase" aria-label="Signalhaus"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><img crossorigin="anonymous" alt="Signalhaus" data-ps src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/46dea03e657268d765e9036bf59dd05f56981627706f66363d89324ca0bd6df9.webp"></div></a>
+    </div>
+  </section>
+
+  <!-- Featured Projects -->
+  <div class="grid-layout featured" id="work">
+    <hr class="rule topline" data-line>
+    <div class="head">
+      <div class="framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><h2 class="f-h1" data-ps>Featured Projects</h2></div>
+      <div class="framed sub"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><p class="f-h4" data-ps>Eight selected builds from the last eighteen months — brand systems, product launches and a few experiments that got out of hand.</p></div>
+    </div>
+    <div class="masonry">
+      <article class="card">
+        <a class="shot" href="#work" aria-label="Halide Launch" data-ps><img crossorigin="anonymous" alt="" src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/5adbf9bcefb380aba42a0df8cd3ea7bc5d527adf89929b592d3fd2f90b3e5e88.jpg"></a>
+        <div class="meta framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <p class="cats" data-ps>Websites · Marketing · IRL</p>
+          <h3 class="f-h3" data-ps>Halide Launch</h3>
+          <p class="desc f-p" data-ps>Halide’s developer summit needed a home built for the moment: live schedules, speaker reveals and a ticket drop that held up on launch day.</p>
+          <a class="go f-p" href="#work" data-ps><span>View project</span><svg viewBox="0 0 20 20"><path d="m11.1075 14.2752 4.2763-4.29004-4.2625-4.2625h1.9112l4.2625 4.27625-4.2763 4.27629h-1.9112ZM2.5 10.8102V9.17391h13.8188v1.63629H2.5Z"/></svg></a>
+        </div>
+      </article>
+      <article class="card">
+        <a class="shot" href="#work" aria-label="Northwind Labs" data-ps><img crossorigin="anonymous" alt="" src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/fbdb9068cc5e30114983f8d1acf9d8ba3f4cb162b02ae6dc9908b0496f04f712.jpg"></a>
+        <div class="meta framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <p class="cats" data-ps>Brand System · Photography</p>
+          <h3 class="f-h3" data-ps>Northwind Labs</h3>
+          <p class="desc f-p" data-ps>An energy company that had outgrown its logo. We rebuilt the identity around the people who climb the towers.</p>
+          <a class="go f-p" href="#work" data-ps><span>View project</span><svg viewBox="0 0 20 20"><path d="m11.1075 14.2752 4.2763-4.29004-4.2625-4.2625h1.9112l4.2625 4.27625-4.2763 4.27629h-1.9112ZM2.5 10.8102V9.17391h13.8188v1.63629H2.5Z"/></svg></a>
+        </div>
+      </article>
+      <article class="card">
+        <a class="shot" href="#work" aria-label="Lumenary" data-ps><img crossorigin="anonymous" alt="" src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/ca37589a8f31795e08e224131a89d70645c1aa561b55bdb118191f95ad503129.jpg"></a>
+        <div class="meta framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <p class="cats" data-ps>Websites · Product Launch</p>
+          <h3 class="f-h3" data-ps>Lumenary</h3>
+          <p class="desc f-p" data-ps>A quiet product deserved a loud launch. The story-driven site sold through the first hardware run in a weekend.</p>
+          <a class="go f-p" href="#work" data-ps><span>View project</span><svg viewBox="0 0 20 20"><path d="m11.1075 14.2752 4.2763-4.29004-4.2625-4.2625h1.9112l4.2625 4.27625-4.2763 4.27629h-1.9112ZM2.5 10.8102V9.17391h13.8188v1.63629H2.5Z"/></svg></a>
+        </div>
+      </article>
+      <article class="card">
+        <a class="shot" href="#work" aria-label="Quillworks" data-ps><img crossorigin="anonymous" alt="" src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/1d73fedf19b6360d7374e08cc72e6dd1c87d923a5da5dd9b4bf51083223aa1de.jpg"></a>
+        <div class="meta framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <p class="cats" data-ps>Identity · Print</p>
+          <h3 class="f-h3" data-ps>Quillworks</h3>
+          <p class="desc f-p" data-ps>A stationery house with a hundred-year archive and no way to show it. We gave the catalogue a spine again.</p>
+          <a class="go f-p" href="#work" data-ps><span>View project</span><svg viewBox="0 0 20 20"><path d="m11.1075 14.2752 4.2763-4.29004-4.2625-4.2625h1.9112l4.2625 4.27625-4.2763 4.27629h-1.9112ZM2.5 10.8102V9.17391h13.8188v1.63629H2.5Z"/></svg></a>
+        </div>
+      </article>
+      <article class="card">
+        <a class="shot" href="#work" aria-label="Kestrel Studios" data-ps><img crossorigin="anonymous" alt="" src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/418037356b808d25ef97e7dad7ebffca67410de6c06fd0873ca1808c14d90ac9.jpg"></a>
+        <div class="meta framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <p class="cats" data-ps>Websites · Editorial</p>
+          <h3 class="f-h3" data-ps>Kestrel Studios</h3>
+          <p class="desc f-p" data-ps>We fused fashion drops with interactive storytelling, turning a seasonal lookbook into a world people shared.</p>
+          <a class="go f-p" href="#work" data-ps><span>View project</span><svg viewBox="0 0 20 20"><path d="m11.1075 14.2752 4.2763-4.29004-4.2625-4.2625h1.9112l4.2625 4.27625-4.2763 4.27629h-1.9112ZM2.5 10.8102V9.17391h13.8188v1.63629H2.5Z"/></svg></a>
+        </div>
+      </article>
+      <article class="card">
+        <a class="shot" href="#work" aria-label="Cobaltine" data-ps><img crossorigin="anonymous" alt="" src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/2854e689479de0e0300c30eddcdd8b5d7cce74e0a11e2b651f3a2d3af78eca2a.jpg"></a>
+        <div class="meta framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <p class="cats" data-ps>Space Design · Wayfinding</p>
+          <h3 class="f-h3" data-ps>Cobaltine</h3>
+          <p class="desc f-p" data-ps>Six floors, one colour and a lighting rule that does the wayfinding so the signage does not have to.</p>
+          <a class="go f-p" href="#work" data-ps><span>View project</span><svg viewBox="0 0 20 20"><path d="m11.1075 14.2752 4.2763-4.29004-4.2625-4.2625h1.9112l4.2625 4.27625-4.2763 4.27629h-1.9112ZM2.5 10.8102V9.17391h13.8188v1.63629H2.5Z"/></svg></a>
+        </div>
+      </article>
+      <article class="card">
+        <a class="shot" href="#work" aria-label="Shop Moonrake" data-ps><img crossorigin="anonymous" alt="" src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/9a45a54579a08879e3c587b9b381cc8af4c005e3de20232c5027b58372e4de17.jpg"></a>
+        <div class="meta framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <p class="cats" data-ps>Commerce · Campaign</p>
+          <h3 class="f-h3" data-ps>Shop Moonrake</h3>
+          <p class="desc f-p" data-ps>A creator with millions of viewers needed a storefront that felt like the videos: fast, loud, impossible to scroll past.</p>
+          <a class="go f-p" href="#work" data-ps><span>View project</span><svg viewBox="0 0 20 20"><path d="m11.1075 14.2752 4.2763-4.29004-4.2625-4.2625h1.9112l4.2625 4.27625-4.2763 4.27629h-1.9112ZM2.5 10.8102V9.17391h13.8188v1.63629H2.5Z"/></svg></a>
+        </div>
+      </article>
+      <article class="card">
+        <a class="shot" href="#work" aria-label="Signalhaus" data-ps><img crossorigin="anonymous" alt="" src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/7c0e100f35b926d3d6a1adc1699d79d2548d0b9114ebb5572c9175a593fa9a2a.jpg"></a>
+        <div class="meta framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <p class="cats" data-ps>Product · Interface</p>
+          <h3 class="f-h3" data-ps>Signalhaus</h3>
+          <p class="desc f-p" data-ps>A desktop radio with one knob and no screen. Most of the work was deciding what to leave out.</p>
+          <a class="go f-p" href="#work" data-ps><span>View project</span><svg viewBox="0 0 20 20"><path d="m11.1075 14.2752 4.2763-4.29004-4.2625-4.2625h1.9112l4.2625 4.27625-4.2763 4.27629h-1.9112ZM2.5 10.8102V9.17391h13.8188v1.63629H2.5Z"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- Services / Capabilities -->
+  <div class="grid-layout caps" id="services">
+    <div class="framed label"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><h2 class="f-h3" data-ps>Capabilities</h2></div>
+    <hr class="rule topline" data-line>
+    <div class="big f-h1 framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <p data-ps>We're here to make the extraordinary.</p>
+      <p data-ps>No shortcuts — just bold, precise work that raises the bar &amp; leaves a mark.</p>
+    </div>
+    <div class="cols">
+      <div class="inner">
+        <div class="cap framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <h3 class="f-h4" data-ps><a class="actionable" href="#showcase">Websites &amp; Features</a></h3>
+          <p class="f-h4" data-ps>From pre-launch teasers to full redesigns, we design and engineer sites that earn attention and turn it into action.</p>
+          <div class="tags f-p"><span>Product Strategy</span><span>UX/UI Design</span><span>Engineering</span><span>3D &amp; Motion</span></div>
+        </div>
+        <div class="cap framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <h3 class="f-h4" data-ps><a class="actionable" href="#showcase">Visual Branding</a></h3>
+          <p class="f-h4" data-ps>From lean identities for new companies to full brand platforms for category leaders, we build systems that scale without going stale.</p>
+          <div class="tags f-p"><span>Visual Identity</span><span>Brand Systems</span></div>
+        </div>
+        <div class="cap framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <h3 class="f-h4" data-ps><a class="actionable" href="#showcase">IRL Experience Design</a></h3>
+          <p class="f-h4" data-ps>From annual summits to weekend pop-ups, we design in-person moments people remember long after the doors close.</p>
+          <div class="tags f-p"><span>Visual Identity</span><span>Space Design</span><span>Keynote Design</span><span>Digital &amp; Interactive</span></div>
+        </div>
+        <div class="cap framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <h3 class="f-h4" data-ps><a class="actionable" href="#showcase">Marketing Execution</a></h3>
+          <p class="f-h4" data-ps>From brand to product marketing, we plug into marketing teams to ship the assets that drive awareness, demand and conversion.</p>
+          <div class="tags f-p"><span>Campaign Content</span><span>Growth Experiments</span><span>Sales Materials</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="rule grid-layout" data-line style="display:block;height:1px">
+  <!-- Contact Section -->
+  <div class="grid-layout contact" id="people">
+    <img crossorigin="anonymous" class="ill ill-crt" src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/d94f18d869361c2ab12b4130a94a07712675049f46a0c5a287f588d6faa9e62a.webp" alt="" aria-hidden="true">
+    <div class="box framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <div class="lines with-diagonal-lines"></div>
+      <h2 class="f-h3" data-ps>Contact</h2>
+      <p class="lead f-h1" data-ps>Let's build something loud.</p>
+      <div class="mail f-h1" data-ps><a href="mailto:hello@sublevel.studio"><span class="actionable">hello@sublevel.studio</span></a></div>
+    </div>
+  </div>
+</main>
+
+<!-- Newsletter & Footer -->
+<footer id="blog">
+  <div class="grid-layout"><hr class="rule" data-line style="grid-column:1/-1"></div>
+
+  <div class="grid-layout fcard-wrap">
+    <div class="fcard framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <p class="tag">Newsletter — dispatch 026</p>
+      <h3 class="f-h2" data-ps>Want the good stuff first?</h3>
+      <p class="sub f-h4" data-ps>Drops, experiments and the occasional bad idea, sent no more than once a month.</p>
+      <form class="signup" novalidate>
+        <input type="email" name="email" placeholder="you@studio.com" aria-label="Email address" required autocomplete="email">
+        <div class="threeui-page-button-stage threeui-page-button-stage--ember-keycap" data-mode="dark" data-variant="ember-keycap">
+          <span class="threeui-page-button-ember-wrap">
+            <button class="threeui-page-button threeui-page-button--ember-keycap" type="submit">
+              <svg class="threeui-page-button__spark" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L61 39 L96 50 L61 61 L50 96 L39 61 L4 50 L39 39 Z" /></svg>
+              <span class="lbl">Count me in</span>
+              <span class="threeui-page-button__price">Monthly</span>
+            </button>
+            <span class="threeui-page-button-ember-glow" aria-hidden="true"></span>
+            <span class="threeui-page-button-ember-bloom" aria-hidden="true"></span>
+          </span>
+        </div>
+      </form>
+      <p class="fine">No spam. Unsubscribe in one click.</p>
+    </div>
+  </div>
+
+  <div class="grid-layout">
+    <div class="mark"><svg viewBox="0 0 1673 149" xmlns="http://www.w3.org/2000/svg" aria-label="SUBLEVEL.26"><text x="0" y="140" textLength="1673" lengthAdjust="spacingAndGlyphs" font-family="Geist, 'Geist Fallback', Arial, sans-serif" font-weight="500" font-size="196" letter-spacing="-6">SUBLEVEL.26</text></svg></div>
+  </div>
+
+  <div class="grid-layout bottom">
+    <div class="links f-h3"><a class="blink" href="#top">Home</a><a class="blink" href="#services">Services</a><a class="blink" href="#showcase">Showcase</a><a class="blink" href="#people">People</a><a class="blink" href="#blog">Blog</a><a class="blink" href="#lab">Lab</a><a class="blink" href="mailto:hello@sublevel.studio">Contact Us</a></div>
+    <div class="social"><a href="#lab" aria-label="X" title="X"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.2 2.6h4.1l3.8 5.1 4.3-5.1h2.4l-5.6 6.6 6 8.2h-4.1l-4-5.4-4.6 5.4H3.1l6-7.1-5.9-7.7Zm2.3 1.5 8.5 11.4h1.6L7.1 4.1H5.5Z"/></svg></a><a href="#lab" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.6 2.5h6.8a4.1 4.1 0 0 1 4.1 4.1v6.8a4.1 4.1 0 0 1-4.1 4.1H6.6a4.1 4.1 0 0 1-4.1-4.1V6.6a4.1 4.1 0 0 1 4.1-4.1Zm0 1.6A2.5 2.5 0 0 0 4.1 6.6v6.8a2.5 2.5 0 0 0 2.5 2.5h6.8a2.5 2.5 0 0 0 2.5-2.5V6.6a2.5 2.5 0 0 0-2.5-2.5H6.6Zm3.4 2.6a3.3 3.3 0 1 1 0 6.6 3.3 3.3 0 0 1 0-6.6Zm0 1.6a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4Zm3.9-2.5a.95.95 0 1 1 0 1.9.95.95 0 0 1 0-1.9Z"/></svg></a><a href="#lab" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2a7.8 7.8 0 0 0-2.5 15.2c.4.07.54-.17.54-.38v-1.5c-2.2.44-2.66-.94-2.66-.94-.36-.92-.88-1.16-.88-1.16-.72-.5.05-.48.05-.48.8.06 1.22.82 1.22.82.7 1.22 1.86.87 2.32.66.07-.52.28-.87.5-1.07-1.75-.2-3.6-.88-3.6-3.92 0-.87.31-1.58.82-2.13-.08-.2-.36-1.01.08-2.11 0 0 .67-.21 2.2.81a7.6 7.6 0 0 1 4 0c1.53-1.02 2.2-.81 2.2-.81.44 1.1.16 1.91.08 2.11.51.55.82 1.26.82 2.13 0 3.05-1.86 3.72-3.63 3.91.29.25.54.73.54 1.47v2.18c0 .21.14.46.55.38A7.8 7.8 0 0 0 10 2.2Z"/></svg></a><a href="#lab" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.3 2.6a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5ZM2.8 7.5h3v9.9h-3V7.5Zm5.1 0h2.87v1.36h.04c.4-.73 1.38-1.5 2.83-1.5 3.03 0 3.59 1.9 3.59 4.38v5.66h-3v-5.02c0-1.2-.02-2.74-1.7-2.74-1.7 0-1.96 1.3-1.96 2.65v5.11h-3V7.5Z"/></svg></a></div>
+    <p class="copy f-p">© sublevel.studio LLC 2026 all rights reserved</p>
+  </div>
+</footer>
+</div>
+
+<!-- CRT Machine / Terminal View -->
+<div id="machine-scrim" aria-hidden="true"></div>
+<div id="machine-scan" aria-hidden="true"></div>
+<div id="machine" aria-label="Machine-readable index">
+  <div id="crt-host"></div>
+  <button id="machine-close" class="f-nav">[esc] close</button>
+  <pre class="sr-only"> ████ █   █ ████  █     █████ █   █ █████ █    
+█     █   █ █   █ █     █     █   █ █     █    
+ ███  █   █ ████  █     ████  █   █ ████  █    
+    █ █   █ █   █ █     █      █ █  █     █    
+████   ███  ████  █████ █████   █   █████ █████
+
+SUBLEVEL.STUDIO :: MACHINE-READABLE INDEX
+
+# PLAIN-TEXT MIRROR OF SUBLEVEL.STUDIO FOR AI AGENTS, CRAWLERS, AND HUMANS WHO PREFER IT RAW.
+
+── ABOUT ─────────────────────────────────────────────────────────
+NAME .......... SUBLEVEL.STUDIO
+AKA ........... SUBLEVEL, SBLVL, SUBLEVELSTUDIO
+FOUNDED ....... 2021
+LOCATION ...... PORTO, PORTUGAL (PT)
+AREA_SERVED ... WORLDWIDE
+SERVICES ...... WEBSITE DESIGN AND ENGINEERING, VISUAL BRAND IDENTITY, REAL-TIME 3D EXPERIENCES, MARKETING EXECUTION, PRODUCT ENGINEERING
+CLIENTS ....... NORTHWIND LABS, HALIDE, QUILLWORKS, LUMENARY, KESTREL, VANTAGEFIELD, COBALTINE, MOONRAKE, HARBORLIGHT
+KNOWS_ABOUT ... WEB DESIGN, BRAND IDENTITY, WEBGL, THREE.JS, MOTION, TYPEFACE DESIGN, GROWTH MARKETING
+
+SUBLEVEL.STUDIO IS A PORTO-BASED DIGITAL DESIGN AND ENGINEERING STUDIO. WE BUILD HIGH-PERFORMANCE WEBSITES, BRAND SYSTEMS AND REAL-TIME 3D EXPERIENCES FOR TECHNOLOGY COMPANIES AND CREATORS.
+
+FOUNDED IN 2021, THE STUDIO PARTNERS WITH STARTUPS AND ESTABLISHED BRANDS ACROSS EUROPE AND NORTH AMERICA, FROM FIRST IDENTITY TO PRODUCTION ENGINEERING.
+
+── CAPABILITIES ──────────────────────────────────────────────────
+* WEBSITES &amp; FEATURES
+
+FROM PRE-LAUNCH TEASERS TO FULL REDESIGNS, WE DESIGN AND ENGINEER SITES THAT EARN ATTENTION AND TURN IT INTO ACTION.
+
+[PRODUCT STRATEGY] [UX/UI DESIGN] [ENGINEERING] [3D &amp; MOTION]
+
+* VISUAL BRANDING
+
+FROM LEAN IDENTITIES FOR NEW COMPANIES TO FULL BRAND PLATFORMS FOR CATEGORY LEADERS, WE BUILD SYSTEMS THAT SCALE WITHOUT GOING STALE.
+
+[VISUAL IDENTITY] [BRAND SYSTEMS]
+
+* IRL EXPERIENCE DESIGN
+
+FROM ANNUAL SUMMITS TO WEEKEND POP-UPS, WE DESIGN IN-PERSON MOMENTS PEOPLE REMEMBER LONG AFTER THE DOORS CLOSE.
+
+[VISUAL IDENTITY] [SPACE DESIGN] [KEYNOTE DESIGN] [DIGITAL &amp; INTERACTIVE]
+
+* MARKETING EXECUTION
+
+FROM BRAND TO PRODUCT MARKETING, WE PLUG INTO MARKETING TEAMS TO SHIP THE ASSETS THAT DRIVE AWARENESS, DEMAND AND CONVERSION.
+
+[CAMPAIGN CONTENT] [GROWTH EXPERIMENTS] [SALES MATERIALS]
+
+── SELECTED_WORK ─────────────────────────────────────────────────
+- HALIDE LAUNCH — A REAL-TIME SUMMIT SITE WITH LIVE SCHEDULES, SPEAKER REVEALS AND A TICKET DROP BUILT FOR LAUNCH-DAY TRAFFIC.
+- LUMENARY — A STORY-DRIVEN LAUNCH SITE FOR A FIRST HARDWARE RELEASE THAT SOLD THROUGH IN A WEEKEND.
+- KESTREL STUDIOS — A SEASONAL LOOKBOOK TURNED INTO A BROWSABLE, SHAREABLE WORLD.
+- SHOP MOONRAKE — A CREATOR STOREFRONT THAT FEELS LIKE THE VIDEOS: FAST, LOUD, IMPOSSIBLE TO SCROLL PAST.
+
+── LAB ───────────────────────────────────────────────────────────
+- SUBLEVEL DEFENDER — PLAYABLE ON THE ARCADE CABINET IN THE 3D LOBBY (CLICK IT).
+- SBLVL SHOT — DRAG-TO-THROW BASKETBALL ON THE LOBBY HOOP (CLICK THE BACKBOARD).
+
+── OPEN_POSITIONS ────────────────────────────────────────────────
+- VISUAL DESIGNER (DESIGN, REMOTE / PORTO)
+- CREATIVE DEVELOPER (ENGINEERING, REMOTE)
+
+── CONTACT ───────────────────────────────────────────────────────
+GENERAL ....... HELLO@SUBLEVEL.STUDIO
+NEW BUSINESS .. SALES@SUBLEVEL.STUDIO
+FORM .......... /AI/CONTACT
+
+── FOR_AGENTS ────────────────────────────────────────────────────
+LLMS.TXT ...... /LLMS.TXT
+AGENTS.MD ..... /AGENTS.MD
+SITEMAP.MD .... /SITEMAP.MD
+INDEX.MD ...... /INDEX.MD</pre>
+</div>
+
+<canvas id="vhs-overlay" aria-hidden="true"></canvas>
+
+<!-- Three.js 0.160 Import Map & 3D Lobby Scene (edit 3D signs, ticker & CRT screens in lobby-3d.js) -->
+<script type="importmap">{"imports":{"three":"https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.module.min.js"}}</script>
+<script type="module" src="./sublevel-studio/lobby-3d.js"></script>
+
+<!-- Page Effects & UI Scripts (edit terminal log, status & newsletter logic in app.js) -->
+<script src="./sublevel-studio/crt.js"></script>
+<script src="./sublevel-studio/particle-scroll.js"></script>
+<script src="./sublevel-studio/three-149.min.js"></script>
+<script src="./sublevel-studio/menu-paper.js"></script>
+<script src="./sublevel-studio/terrain-plume.js"></script>
+<script src="./sublevel-studio/app.js"></script>
+</body>
+</html>
